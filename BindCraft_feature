@@ -14,5 +14,35 @@ source lab/scripts/dev_env.sh
 git rev-parse HEAD
 git rev-parse origin/feature/offline-binder-platform
 
+## previous version have something un-save run chunk above 
+
+cd /home/ypan/BindCraft2/BindCraft2_cd19_dev
+
+cp lab/notebooks/xulab_bindcraft_h200.ipynb \
+   lab/notebooks/xulab_bindcraft_h200.backup.ipynb
+
+git stash push -m "Backup Jupyter notebook before platform upgrade" \
+   -- lab/notebooks/xulab_bindcraft_h200.ipynb
+
+##
+
+git switch feature/offline-binder-platform
+
+git pull --ff-only origin feature/offline-binder-platform
+
+##
+
+git branch --show-current
+
+git rev-parse HEAD
+git rev-parse origin/feature/offline-binder-platform
+
+git status --short
+
+##
+
+source lab/scripts/dev_env.sh
+
+bash lab/scripts/hpc_preflight.sh
 
 
