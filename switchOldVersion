@@ -1,0 +1,18 @@
+cd /home/ypan/BindCraft2/BindCraft2_cd19_dev
+
+git status --short
+git fetch origin
+
+# 保存 Jupyter 對 Git 追蹤的 Notebook 所做的修改
+git stash push -m "HPC notebook before restoring main" \
+  -- lab/notebooks/xulab_bindcraft_h200.ipynb
+
+# 切回原始 main
+git switch main
+git pull --ff-only origin main
+
+##
+git branch --show-current
+git rev-parse HEAD
+git rev-parse origin/main
+
