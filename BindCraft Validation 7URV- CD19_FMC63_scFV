@@ -35,3 +35,33 @@ mlr --icsv --opprint cut \
 
 head -n 2 '3_Ranked/!_Ranked.csv' | cut -c 1-250
 
+##
+
+python - <<'PY'
+import csv
+import re
+
+path = "3_Ranked/!_Ranked.csv"
+reference = {"R163", "K220", "P222"}
+
+with open(path, newline="") as f:
+    rows = list(csv.DictReader(f))
+
+print(f"{'Rank':<6} {'Contacts':<10} {'Matches':<10} {'Matched residues'}")
+print("-" * 60)
+
+for rank, row in enumerate(rows, 1):
+    contacts = set(re.findall(
+        r"[A-Z]\d+",
+        row["Interface_Target_Residues"]
+    ))
+    matched = contacts & reference
+
+    print(
+        f"{rank:<6} "
+        f"{len(contacts):<10} "
+        f"{len(matched)}/3       "
+        f"{','.join(sorted(matched)) or 'None'}"
+    )
+PY
+
