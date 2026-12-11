@@ -1,0 +1,37 @@
+## step by step chcek current 10 binder 
+
+
+cd /project/yli4/ypan/bindcraft_cd19_dev/results/cd19_scfv_discovery
+
+pwd
+ls -lh 3_Ranked/
+
+### check esistance on 7URV
+
+#- R163 — Arginine 163
+#- K220 — Lysine 220
+#- P222 — Proline 222
+
+TARGET=/project/yli4/ypan/bindcraft_cd19_dev/targets/CD19_ECD.pdb
+
+awk '
+$1=="ATOM" && substr($0,22,1)=="A" {
+    n=substr($0,23,4)+0
+    if (n==163 || n==220 || n==222) {
+        key=n":"substr($0,18,3)
+        if (!seen[key]++) print key
+    }
+}' "$TARGET"
+
+### check binder info 
+
+command -v mlr
+
+mlr --icsv --opprint cut \
+  -f rank,design,Interface_Target_Residues,i_pTM,pLDDT \
+  '3_Ranked/!_Ranked.csv'
+
+## if Mlr is not install yet 
+
+head -n 2 '3_Ranked/!_Ranked.csv' | cut -c 1-250
+
