@@ -65,3 +65,34 @@ for rank, row in enumerate(rows, 1):
     )
 PY
 
+###
+
+python - <<'PY'
+import csv
+import re
+
+with open("3_Ranked/!_Ranked.csv", newline="") as f:
+    rows = list(csv.DictReader(f))
+
+print(f"{'Rank':<6} {'154-166':<12} {'214-224':<12} {'Total contacts'}")
+print("-" * 50)
+
+for rank, row in enumerate(rows, 1):
+    contacts = set(re.findall(
+        r"[A-Z](\d+)",
+        row["Interface_Target_Residues"]
+    ))
+    positions = {int(x) for x in contacts}
+
+    region1 = sorted(x for x in positions if 154 <= x <= 166)
+    region2 = sorted(x for x in positions if 214 <= x <= 224)
+
+    print(
+        f"{rank:<6} "
+        f"{str(region1):<12} "
+        f"{str(region2):<12} "
+        f"{len(positions)}"
+    )
+PY
+
+
