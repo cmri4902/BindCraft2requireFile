@@ -23,3 +23,23 @@ git branch -M main
 git remote add origin <NEW_REPOSITORY_URL>
 git push -u origin main
 
+###
+
+cd /home/ypan/BindCraft2/BindCraft2_cd19_dev
+
+git add lab/notebooks/xulab_bindcraft_h200.backup.ipynb \
+        lab/notebooks/xulab_bindcraft_h200_offline_10step.ipynb
+
+git diff --cached --stat
+
+##
+
+git commit -m "Add H200 backup and offline 10-step notebooks"
+
+git push origin main
+
+###
+
+git status -sb
+git log -1 --oneline
+
