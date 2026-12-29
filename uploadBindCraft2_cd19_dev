@@ -1,0 +1,25 @@
+### check what is on hpc
+
+echo "=== DEVELOPMENT DEPLOYMENT ==="
+du -sh /home/ypan/BindCraft2/BindCraft2_cd19_dev
+ls -lah /home/ypan/BindCraft2/BindCraft2_cd19_dev
+
+echo "=== PROJECT DATA ==="
+du -sh /project/yli4/ypan/bindcraft_cd19_dev
+ls -lah /project/yli4/ypan/bindcraft_cd19_dev
+
+echo "=== GIT STATUS ==="
+git -C /home/ypan/BindCraft2/BindCraft2_cd19_dev status -sb
+
+echo "=== GITHUB CLI ==="
+command -v gh || echo "GitHub CLI not installed"
+
+## upload to github repo 
+
+git init
+git add .
+git commit -m "Snapshot current Xu Lab BindCraft2 deployment"
+git branch -M main
+git remote add origin <NEW_REPOSITORY_URL>
+git push -u origin main
+
